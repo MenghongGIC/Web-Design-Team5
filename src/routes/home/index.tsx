@@ -10,6 +10,8 @@ import Logo from "~/components/logo/logo";
 import Card from "~/components/card/card";
 import Button from "~/components/button/button";
 import NavigationBar from "~/components/NavigationBar";
+import Calendar from "~/components/calendar";
+import dayjs from "dayjs";
 
 
 interface TabConfig {
@@ -29,6 +31,7 @@ interface SearchFormState {
 const App: Component = () => {
   const navigate = useNavigate();
   const [showCalendar, setShowCalendar] = createSignal(false);
+  const [showTourCalendar, setShowTourCalendar] = createSignal(false);
   const [dateLabel, setDateLabel] = createSignal("Oct 05 - Oct 12");
   const [activeTab, setActiveTab] = createSignal<string>("Hotels");
 
@@ -88,14 +91,21 @@ const App: Component = () => {
                   placeholder="Oct 05 - Oct 12"
                   value={dateLabel()}
                   readOnly
-                  onClick={() => setShowCalendar(s => !s)}
+                  onClick={() => setShowCalendar(s => !s)}  
                 />
               </div>
               <Show when={showCalendar()}>
                 <div class={styles.datepickerWrapper}>
-                  <Datepicker label_class={styles.hiddenLabel} />
-                </div>
-              </Show>
+                <Calendar
+                  onRangeChange={(start, end) => {
+                    setDateLabel(
+                      `${dayjs(start).format("MMM DD")} - ${dayjs(end).format("MMM DD")}`
+                    );
+                    setShowCalendar(false);
+                  }}
+                />
+              </div>
+            </Show>
             </div>
 
             <div class={styles.searchField}>
@@ -164,25 +174,27 @@ const App: Component = () => {
               </div>
             </div>
 
-            <div class={styles.searchField}>
-              <p class={styles.searchLabel}>Tour Date</p>
-              <div class={styles.inputWrapper}>
-                <span class={`material-symbols-outlined ${styles.inputIcon}`}>calendar_month</span>
-                <input
-                  class={styles.input}
-                  type="text"
-                  placeholder="Oct 05 - Oct 12"
-                  value={dateLabel()}
-                  readOnly
-                  onClick={() => setShowCalendar(s => !s)}
+            <div class={styles.inputWrapper}>
+              <span class={`material-symbols-outlined ${styles.inputIcon}`}>calendar_month</span>
+              <input
+                class={styles.input}
+                type="text"
+                placeholder="Select date"
+                value={dateLabel()}
+                readOnly
+                onClick={() => setShowTourCalendar(s => !s)}
+              />
+            </div>
+            <Show when={showTourCalendar()}>
+              <div class={styles.datepickerWrapper}>
+                <Calendar
+                  onRangeChange={(start, end) => {
+                    setDateLabel(`${dayjs(start).format("MMM DD")} - ${dayjs(end).format("MMM DD")}`);
+                    setShowTourCalendar(false);
+                  }}
                 />
               </div>
-              <Show when={showCalendar()}>
-                <div class={styles.datepickerWrapper}>
-                  <Datepicker label_class={styles.hiddenLabel} />
-                </div>
-              </Show>
-            </div>
+            </Show>
           </>
         );
 
@@ -241,7 +253,11 @@ const App: Component = () => {
                 {tabs.map((tab) => (
                   <button
                     class={`${styles.searchTab} ${activeTab() === tab.label ? styles.searchTabActive : ""}`}
-                    onClick={() => setActiveTab(tab.label)}
+                    onClick={() => {
+                      setActiveTab(tab.label);
+                      setShowCalendar(false);
+                      setShowTourCalendar(false);
+                    }}
                     type="button"
                   >
                     <span class="material-symbols-outlined">{tab.icon}</span>
