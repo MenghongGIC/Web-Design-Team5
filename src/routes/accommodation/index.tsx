@@ -4,6 +4,7 @@ import { SORT_OPTIONS } from "./types";
 import { hotels } from "./data";
 import styles from "./index.module.css";
 import NavigationBar from "~/components/NavigationBar";
+import { Link } from "@solidjs/meta";
 
 const Badge: Component<BadgeProps> = (props) => (
   <span class={`${styles.badge} ${styles[`badge--${props.type}`]}`}>{props.label}</span>
@@ -172,6 +173,9 @@ const App: Component = () => {
 
   return (
     <div class={styles.app}>
+      <Link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
+      <Link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
+      
       <NavigationBar />
       {/* ── Main ── */}
       <main class={styles.main}>
