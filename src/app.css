@@ -46,3 +46,75 @@ calendar-date {
 calendar-month {
   --color-text: #333;
 }
+/* Fix: month + year on one line */
+calendar-range::part(header),
+calendar-month::part(header) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0b2a5b;
+  margin-bottom: 0.75rem;
+}
+
+/* Nav buttons */
+calendar-range::part(button),
+calendar-month::part(button) {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #0b2a5b;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+}
+
+calendar-range::part(button):hover,
+calendar-month::part(button):hover {
+  background: #135bec;
+  color: #ffffff;
+  border-color: #135bec;
+}
+
+/* Day cells */
+calendar-month::part(day) {
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  color: #0b2a5b;
+  width: 2.25rem;
+  height: 2.25rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+calendar-month::part(day):hover {
+  background: rgba(19, 91, 236, 0.1);
+  color: #135bec;
+}
+
+/* Selected dates */
+calendar-month::part(day selected),
+calendar-range::part(day range-start),
+calendar-range::part(day range-end) {
+  background: #0b2a5b !important;
+  color: #ffffff !important;
+  border-radius: 0.375rem;
+}
+
+/* Range fill */
+calendar-range::part(day range-inner) {
+  background: rgba(11, 42, 91, 0.1);
+  color: #0b2a5b;
+  border-radius: 0;
+}
+
+/* Weekday headers */
+calendar-month::part(weekday) {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
