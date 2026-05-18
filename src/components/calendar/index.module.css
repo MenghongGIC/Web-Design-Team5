@@ -1,0 +1,22 @@
+.calendarWrapper {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 1rem;
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.15);
+  padding: 1.25rem;
+  width: fit-content;
+  overflow: visible;
+}
+
+.navIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s;
+  display: block;
+}
+
+.navIcon:hover {
+  color: var(--primary);
+}
